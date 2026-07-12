@@ -14,56 +14,55 @@ class AgronomicWarningBanner extends StatelessWidget {
         color: AppColors.tertiaryFixed,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: AppColors.onTertiaryContainer,
+          color: AppColors.outlineVariant.withValues(alpha: 0.3),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(AppSpacing.stackMd),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: AppColors.onTertiaryContainer,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
+      clipBehavior: Clip.antiAlias,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            left: BorderSide(color: AppColors.tertiaryFixedDim, width: 4),
+          ),
+        ),
+        padding: const EdgeInsets.all(AppSpacing.stackMd),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
               Icons.warning,
-              color: AppColors.tertiaryFixed,
-              fill: 1,
+              color: AppColors.tertiaryContainer,
+              size: 24,
             ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Alerte Agronomique',
-                  style: textTheme.labelLarge?.copyWith(
-                    color: AppColors.onTertiaryFixed,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Alerte Agronomique',
+                    style: textTheme.labelLarge?.copyWith(
+                      color: AppColors.tertiaryContainer,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Attention : Risque de canicule demain - Augmentez l\'irrigation.',
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.onTertiaryFixedVariant,
-                    height: 1.2,
+                  const SizedBox(height: 4),
+                  Text(
+                    "Risque de canicule demain - Augmentez l'irrigation.",
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: AppColors.onTertiaryFixedVariant,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

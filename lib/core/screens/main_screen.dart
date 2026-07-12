@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/health/presentation/pages/health_page.dart';
 import '../../features/alerts/presentation/pages/alerts_page.dart';
 import '../../features/weather/presentation/pages/weather_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
@@ -20,6 +21,7 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<Widget> _pages = const [
     HomePage(),
+    HealthPage(),
     AlertsPage(),
     WeatherPage(),
     ProfilePage(),
@@ -29,10 +31,8 @@ class _MainScreenState extends State<MainScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final homeProvider = Provider.of<HomeProvider>(context, listen: false);
-      homeProvider.fetchLatestSensorData();
-      final weatherProvider = Provider.of<WeatherProvider>(context, listen: false);
-      weatherProvider.fetchWeather();
+      Provider.of<HomeProvider>(context, listen: false).fetchAll();
+      Provider.of<WeatherProvider>(context, listen: false).fetchWeather();
     });
   }
 
